@@ -21,39 +21,44 @@ skills:
   - title: Languages & Frameworks
     list:
       - Go
-      - PHP
-      - TypeScript
-      - SCSS & CSS
-  - title: Leadership
+      - TypeScript, PHP & Python
+      - SQL, HTML & CSS
+      - Vue, templ & sqlc
+  - title: Architecture
     list:
-      - Team Development
-      - Performance Coaching
-      - Mentorship
-      - Strategic Planning
-  - title: Methodologies
+      - Event-driven systems
+      - Microservices
+      - REST & gRPC APIs
+      - DDD & TDD
+      - Large system migrations
+  - title: AI Tooling
     list:
-      - Event Based Architecture
-      - Software
-      - Web Design
-      - Agile
-  - title: Datastores
-    list:
-      - Dynamo
-      - SQL, Postgres & Mongo
-      - Redis
-      - Prometheus
+      - MCP servers & agent skills
+      - Scheduled agent workflows
+      - Agent evaluation
+      - Local models
+      - Codebases & docs for agents
   - title: Cloud
     list:
-      - AWS & GCP
-      - Lambda, SFN & SQS
-      - Cloudwatch
-      - Terraform
-  - title: Tools
+      - AWS Lambda, Step Functions & SQS
+      - DynamoDB & CloudWatch
+      - GCP Pub/Sub
+      - Docker & Kubernetes
+      - Terraform & Linux
+  - title: Data & Observability
     list:
-      - gRPC
-      - Docker
-      - Linux
-      - Elastic
+      - PostgreSQL
+      - MongoDB
+      - Redis
+      - Elasticsearch
+      - Prometheus
+  - title: Communication
+    list:
+      - Conference talks
+      - Hands-on workshops
+      - Technical writing & video scripting
+      - Stakeholder management
+      - Mentoring & interviewing
 quote:
   text: You know those leaders who can get really impressive results while keeping morale high amongst the group - that's Ainsley. I’ve had the good chance of working with him at Just Eat, he served as our Tech Manager and demonstrated great leadership.
   person: Arnold Mutungi @ Just Eat
