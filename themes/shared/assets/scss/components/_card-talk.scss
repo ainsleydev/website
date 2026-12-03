@@ -1,0 +1,151 @@
+// -----------------------------------------------------------------------------
+// _card-talk.scss
+// This file contains all styles related to the talk card, a programme-style
+// card that leads with the talk title, with the date, event and location set
+// to the left on desktop.
+// -----------------------------------------------------------------------------
+
+.card-talk {
+	$self: &;
+	display: grid;
+	grid-template-columns: 1fr 28px;
+	grid-template-areas:
+		'when when'
+		'content arrow';
+	gap: $margin-small;
+
+	// When & Where
+	// =========================================================================
+
+	&-when {
+		grid-area: when;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: 10px;
+
+		p {
+			margin: 0;
+		}
+	}
+
+	&-event {
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		color: $white;
+	}
+
+	&-date,
+	&-location {
+		color: colour('paragraph');
+	}
+
+	&-location {
+		display: none;
+		font-size: 0.9rem;
+	}
+
+	// Content
+	// =========================================================================
+
+	&-content {
+		grid-area: content;
+		min-width: 0;
+	}
+
+	&-format.tag {
+		margin: 0 0 0.75rem;
+		background-color: $white;
+		color: $black;
+	}
+
+	&-title {
+		margin: 0;
+		font-size: #{'clamp(1.6rem, 1.1rem + 1.4vw, 2.25rem)'};
+		line-height: 1.18;
+		letter-spacing: -0.03em;
+		text-wrap: balance;
+		max-width: 34ch;
+	}
+
+	&-lead {
+		display: -webkit-box;
+		margin: 0.75rem 0 0;
+		max-width: 64ch;
+		color: colour('paragraph');
+		font-weight: normal;
+		overflow: hidden;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+	}
+
+	// Arrow
+	// =========================================================================
+
+	&-arrow {
+		grid-area: arrow;
+		display: flex;
+		align-self: end;
+		justify-content: flex-end;
+		padding-bottom: 4px;
+
+		.arrow {
+			width: 28px;
+			height: 28px;
+		}
+	}
+
+	// The cursor-follow image is a desktop-only flourish.
+	.card-feature-image {
+		display: none;
+	}
+
+	// Desktop
+	// =========================================================================
+
+	@include media-desk {
+		grid-template-columns: minmax(160px, 220px) 1fr 44px;
+		grid-template-areas: 'when content arrow';
+		column-gap: $margin-large;
+		align-items: start;
+
+		.card-feature-image {
+			display: block;
+		}
+
+		&-when {
+			flex-direction: column;
+			align-items: flex-start;
+			row-gap: 6px;
+			padding-top: 4px;
+		}
+
+		&-date {
+			order: -1;
+		}
+
+		&-event {
+			font-size: 1.35rem;
+			line-height: 1.25;
+		}
+
+		&-location {
+			display: block;
+		}
+
+		&-lead {
+			margin-top: 1rem;
+			-webkit-line-clamp: 2;
+		}
+
+		&-arrow {
+			align-self: start;
+			padding: 4px 0 0;
+
+			.arrow {
+				width: 44px;
+				height: 44px;
+			}
+		}
+	}
+}

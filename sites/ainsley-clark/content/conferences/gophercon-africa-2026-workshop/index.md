@@ -5,6 +5,7 @@ heading: GopherCon Africa 2026 - Workshop
 talkTitle: "Full-Stack Go: Domain-Driven Applications with sqlc and templ"
 lead: A full-day, intermediate workshop building a complete Go application, from data ingestion through a type-safe sqlc data layer to a server-rendered templ UI, finishing with a theming block where every attendee shipped their own site.
 weight: 1
+format: Workshop
 publishdate: 2026-10-25
 pageColour: white
 draft: false

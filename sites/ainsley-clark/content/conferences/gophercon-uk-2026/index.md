@@ -5,6 +5,7 @@ heading: GopherCon UK 2026
 talkTitle: How to Stay Passionate in Tech in the Age of AI
 lead: This talk explores how AI tooling is quietly reshaping our sense of accomplishment as engineers, and practical ways to reclaim your passion in this new era.
 weight: 1
+format: Talk
 publishdate: 2026-07-21
 pageColour: white
 draft: false

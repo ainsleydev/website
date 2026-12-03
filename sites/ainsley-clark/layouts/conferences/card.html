@@ -1,18 +1,77 @@
 <!-- =====================
     Conferences Card
-    	Links to the conference single page when it renders, falling back
-    	to the external URL for talks that opt out with build.render: never.
+    	Programme-style card that leads with the talk title, with the date,
+    	event and location set in a column to the left. Links to the
+    	conference single page when it renders, falling back to the external
+    	URL for talks that opt out with build.render: never.
     ===================== -->
-{{ $internal := ne .RelPermalink "" }}
-{{ partial "components/featured-card.html" (dict
-	"href"         (cond $internal .RelPermalink .Params.externalURL)
-	"image"        (.Resources.GetMatch "images/featured.*")
-	"imageDefault" (.Resources.GetMatch "images/featured-small.*")
-	"heading"      .Params.heading
-	"lead"         .Params.lead
-	"tags"         .Params.tags
-	"buttonName"   .Params.buttonName
-	"fullWidth"    false
-	"numbers"      false
-	"external"     (not $internal)
-)}}
+{{ $internal := ne .RelPermalink "" -}}
+{{ $href := cond $internal .RelPermalink .Params.externalURL -}}
+{{ $title := .Params.talkTitle | default .Params.heading -}}
+{{ $event := .Params.event | default dict -}}
+{{ $eventName := $event.name | default .Params.heading -}}
+{{ $date := .Date -}}
+{{ with $event.date }}{{ $date = time . }}{{ end -}}
+{{ $format := .Params.format | default "Talk" -}}
+{{ $image := .Resources.GetMatch "images/featured.*" -}}
+{{ $imageDefault := .Resources.GetMatch "images/featured-small.*" -}}
+<a href="{{ $href }}"
+   class="card card-basic card-feature card-talk skew"
+   title="{{ $title }}"
+   {{ if not $internal }}target="_blank" rel="noopener noreferrer"{{ end }}
+   data-skew-transform-x="0.15" data-skew-transform-y="0.15"
+   data-skew-rotate-x="-0.1" data-skew-rotate-y="-0.1"
+   data-skew-rotate>
+	<!-- Image -->
+	{{ with $image -}}
+		<picture class="card-feature-image">
+			{{ partial "media/picture.html" (dict
+				"image"   .
+				"default" ($imageDefault | default .)
+				"alt"     (printf "%s image" $eventName)
+				"lazy"    true
+			)}}
+		</picture>
+	{{- end }}
+	<!-- When & Where -->
+	<div class="card-talk-when">
+		<p class="card-talk-event">
+			{{ $eventName }}
+		</p>
+		<p class="card-talk-date">
+			<time datetime="{{ $date.Format "2006-01-02" }}">{{ $date.Format "January 2006" }}</time>
+		</p>
+		{{ with $event.location -}}
+			<p class="card-talk-location">
+				{{ . }}
+			</p>
+		{{- end }}
+	</div>
+	<!-- What -->
+	<div class="card-talk-content">
+		{{ partial "components/tag.html" (dict
+			"text"   $format
+			"class"  "card-talk-format"
+		)}}
+		{{ with $title -}}
+			<h2 class="card-talk-title">
+				{{ replace . " – " "&nbsp;– " | safeHTML }}
+			</h2>
+		{{- else -}}
+			{{ warnf "No talkTitle or heading param provided to conference: %s" $.File.Path }}
+		{{- end }}
+		{{ with .Params.lead -}}
+			<p class="card-talk-lead">
+				{{ . }}
+			</p>
+		{{- end }}
+	</div>
+	<!-- Arrow -->
+	<div class="card-talk-arrow">
+		{{ partial "svgs/arrow.html" (dict
+			"rotation" 45
+			"colour"   "white"
+			"size"     "small"
+		)}}
+	</div>
+</a><!-- /Card -->
