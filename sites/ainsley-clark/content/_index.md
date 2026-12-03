@@ -27,7 +27,7 @@ skills:
   - title: Architecture
     list:
       - Event-driven systems
-      - Micro-services
+      - Microservices
       - REST & gRPC APIs
       - DDD & TDD
       - Large system migrations
@@ -35,7 +35,7 @@ skills:
     list:
       - MCP servers & agent skills
       - Scheduled agent workflows
-      - Agent benchmarking
+      - Agent evaluation
       - Local models
       - Codebases & docs for agents
   - title: Cloud
