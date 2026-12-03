@@ -34,9 +34,12 @@
 		color: $white;
 	}
 
+	// The card is a link, which is bold by default, so the grey meta is reset
+	// to match the lead.
 	&-date,
 	&-detail {
 		color: colour('paragraph');
+		font-weight: normal;
 	}
 
 	&-detail {
