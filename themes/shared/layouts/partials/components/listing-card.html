@@ -1,0 +1,94 @@
+<!-- =====================
+    Listing Card
+    	partial "components/listing-card.html" (dict
+			"href"         "/conferences/gophercon-uk-2026/"
+			"image"        $imageResource
+			"imageDefault" $smallImageResource
+			"date"         $time
+			"source"       "GopherCon UK"
+			"detail"       "The Brewery, London"
+			"label"        "Talk"
+			"heading"      "Heading"
+			"lead"         "Lead text"
+			"external"     false
+		)
+    	Leads with the heading, with when and where it came from set in a
+    	column to the left on desktop and in a single line above it below.
+    	- href:         The URL for the card link.
+    	- image:        Optional image that follows the cursor on desktop.
+    	- imageDefault: Optional smaller fallback for the image.
+    	- date:         Optional time.Time, shown as the month and year.
+    	- source:       Where the item came from, such as an event or podcast name.
+    	- detail:       Optional extra line under the source on desktop, such as a location.
+    	- label:        Optional tag above the heading, such as the format.
+    	- heading:      The card title.
+    	- lead:         The description text, clamped to a few lines.
+    	- external:     If true, opens the link in a new tab with rel="noopener noreferrer".
+    ===================== -->
+{{ $heading := .heading -}}
+<a href="{{ .href }}"
+   class="card card-basic card-feature card-listing skew"
+   title="{{ $heading }}"
+   {{ if .external }}target="_blank" rel="noopener noreferrer"{{ end }}
+   data-skew-transform-x="0.15" data-skew-transform-y="0.15"
+   data-skew-rotate-x="-0.1" data-skew-rotate-y="-0.1"
+   data-skew-rotate>
+	<!-- Image -->
+	{{ with .image -}}
+		<picture class="card-feature-image">
+			{{ partial "media/picture.html" (dict
+				"image"   .
+				"default" ($.imageDefault | default .)
+				"alt"     (printf "%s image" ($.source | default $heading))
+				"lazy"    true
+			)}}
+		</picture>
+	{{- end }}
+	<!-- Meta -->
+	<div class="card-listing-meta">
+		{{ with .source -}}
+			<p class="card-listing-source">
+				{{ . }}
+			</p>
+		{{- end }}
+		{{ with .date -}}
+			<p class="card-listing-date">
+				<time datetime="{{ .Format "2006-01-02" }}">{{ .Format "January 2006" }}</time>
+			</p>
+		{{- end }}
+		{{ with .detail -}}
+			<p class="card-listing-detail">
+				{{ . }}
+			</p>
+		{{- end }}
+	</div>
+	<!-- Content -->
+	<div class="card-listing-content">
+		{{ with .label -}}
+			{{ partial "components/tag.html" (dict
+				"text"  .
+				"class" "card-listing-label"
+			)}}
+		{{- end }}
+		{{ with $heading -}}
+			<h2 class="card-listing-title">
+				{{ replace . " – " "&nbsp;– " | safeHTML }}
+			</h2>
+		{{- else -}}
+			{{ warnf "No heading provided to listing-card" }}
+		{{- end }}
+		{{ with .lead -}}
+			<p class="card-listing-lead">
+				{{ . }}
+			</p>
+		{{- end }}
+	</div>
+	<!-- Arrow -->
+	<div class="card-listing-arrow">
+		{{ partial "svgs/arrow.html" (dict
+			"rotation" 45
+			"colour"   "white"
+			"size"     "small"
+		)}}
+	</div>
+</a><!-- /Card -->

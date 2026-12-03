@@ -1,24 +1,23 @@
 // -----------------------------------------------------------------------------
-// _card-talk.scss
-// This file contains all styles related to the talk card, a programme-style
-// card that leads with the talk title, with the date, event and location set
-// to the left on desktop.
+// _card-listing.scss
+// This file contains all styles related to the listing card, which leads with
+// the heading, with when and where it came from set to the left on desktop.
 // -----------------------------------------------------------------------------
 
-.card-talk {
+.card-listing {
 	$self: &;
 	display: grid;
 	grid-template-columns: 1fr 28px;
 	grid-template-areas:
-		'when when'
+		'meta meta'
 		'content arrow';
 	gap: $margin-small;
 
-	// When & Where
+	// Meta
 	// =========================================================================
 
-	&-when {
-		grid-area: when;
+	&-meta {
+		grid-area: meta;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
@@ -29,18 +28,18 @@
 		}
 	}
 
-	&-event {
+	&-source {
 		font-weight: 700;
 		letter-spacing: -0.02em;
 		color: $white;
 	}
 
 	&-date,
-	&-location {
+	&-detail {
 		color: colour('paragraph');
 	}
 
-	&-location {
+	&-detail {
 		display: none;
 		font-size: 0.9rem;
 	}
@@ -53,7 +52,7 @@
 		min-width: 0;
 	}
 
-	&-format.tag {
+	&-label.tag {
 		margin: 0 0 0.75rem;
 		background-color: $white;
 		color: $black;
@@ -105,7 +104,7 @@
 
 	@include media-desk {
 		grid-template-columns: minmax(160px, 220px) 1fr 44px;
-		grid-template-areas: 'when content arrow';
+		grid-template-areas: 'meta content arrow';
 		column-gap: $margin-large;
 		align-items: start;
 
@@ -113,7 +112,7 @@
 			display: block;
 		}
 
-		&-when {
+		&-meta {
 			flex-direction: column;
 			align-items: flex-start;
 			row-gap: 6px;
@@ -124,12 +123,12 @@
 			order: -1;
 		}
 
-		&-event {
+		&-source {
 			font-size: 1.35rem;
 			line-height: 1.25;
 		}
 
-		&-location {
+		&-detail {
 			display: block;
 		}
 
