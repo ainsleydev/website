@@ -2,9 +2,10 @@
 title: "//go:embed: From Comment to Binary"
 description: How //go:embed turns a comment into bytes in your binary, from the lexer to the linker, plus the tradeoffs and patterns for using it in production.
 heading: GopherCon Africa 2026 - Talk
-talkTitle: "//go:embed: From Comment to Binary - Linker Internals, Tradeoffs and Production Patterns"
+talkTitle: "//go:embed: From Comment to Binary – Linker Internals, Tradeoffs and Production Patterns"
 lead: This talk follows a single //go:embed directive through go build, the compiler and the linker, then looks at what embedding costs you and how to test it.
 weight: 1
+format: Talk
 publishdate: 2026-10-12
 pageColour: white
 draft: false
